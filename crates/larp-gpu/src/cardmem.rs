@@ -170,11 +170,12 @@ const MARGIN_LEAST: u64 = 160 << 20;
 
 /// `LARP_CARD_MARGIN_MB`: a larger margin under the budget for the target,
 /// for cards whose budget moves with other programs (an 8 GB card at 6.4 GB
-/// of budget reached it with 200 MB to spare and paged). 0 or unset: as
-/// before. Orbit VRAM fix (FPS collapse after minutes on 8 GB cards).
+/// of budget reached it with 200 MB to spare and paged). Unset: 300 MB
+/// (Orbit default; tests keep 0). 0: as upstream. Orbit VRAM fix (FPS
+/// collapse after minutes on 8 GB cards).
 fn asked_margin() -> u64 {
     static MARGIN: std::sync::LazyLock<u64> = std::sync::LazyLock::new(|| {
-        let mb = std::env::var("LARP_CARD_MARGIN_MB").ok().and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(0);
+        let mb = std::env::var("LARP_CARD_MARGIN_MB").ok().and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(if cfg!(test) { 0 } else { 300 });
         if mb > 0 {
             tracing::info!("card memory: target margin at least {mb} MB under the budget (LARP_CARD_MARGIN_MB)");
         }
