@@ -35,7 +35,7 @@ function updateMenu(): string {
   return `<button type="button" class="rail-update-btn" id="rail-update-btn" popovertarget="update-menu"
       aria-label="${tx('VODKA version')}"></button>
     <div class="action-menu" popover id="update-menu" role="group" aria-label="${tx('VODKA update')}">
-      <p>Orbit v1.2.0 · ${tx('Installed v{0}', state.boot.appVersion)}</p>
+      <p>Orbit v1.3.0 · ${tx('Installed v{0}', state.boot.appVersion)}</p>
       ${state.boot.platform?.updateMode === 'manual' ? `
       <p>${tx('Download {0} and extract it into a new folder.', state.boot.platform.archive)}</p>
       <button type="button" data-action="open-link" data-link="releases">${icons.download}${tx('Open releases')}</button>` : `
@@ -58,9 +58,9 @@ function drawUpdateUi(): void {
     rail.classList.toggle('has-update', !!available)
     const label = state.updateInstalling ? t('Updating…') : state.updateChecking ? t('Checking…')
       : available ? t('Update v{0}', available.latestVersion) : t('Updates')
-    rail.innerHTML = `<bdi dir="ltr" class="rail-update-ver">v1.2.0</bdi><span class="rail-update-label">${esc(label)}</span>
+    rail.innerHTML = `<bdi dir="ltr" class="rail-update-ver">v1.3.0</bdi><span class="rail-update-label">${esc(label)}</span>
       ${available ? `<span class="compact-update">${icons.download}<bdi dir="ltr">v${esc(available.latestVersion)}</bdi></span>` : ''}`
-    rail.title = `Orbit v1.2.0 · VODKA v${version} · ${available ? t('Update v{0}', available.latestVersion) : label}`
+    rail.title = `Orbit v1.3.0 · VODKA v${version} · ${available ? t('Update v{0}', available.latestVersion) : label}`
     rail.setAttribute('aria-label', rail.title)
   }
   const review = el<HTMLButtonElement>('menu-update')

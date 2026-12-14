@@ -2002,6 +2002,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "orbit-launcher"
+version = "0.7.3"
+dependencies = [
+ "anyhow",
+ "quick-xml",
+ "regex",
+ "reqwest 0.12.28",
+ "rustix",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-single-instance",
+ "tempfile",
+ "windows 0.61.3",
+ "zip",
+]
+
+[[package]]
 name = "libappindicator"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

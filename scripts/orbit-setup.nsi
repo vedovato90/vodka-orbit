@@ -2,7 +2,7 @@
 ; Build: makensis /DSTAGE=<folder with the portable files> /DOUTFILE=<Orbit-Setup-x.y.z.exe> /DVERSION=x.y.z scripts\orbit-setup.nsi
 Unicode true
 !ifndef VERSION
-  !define VERSION "1.2.0"
+  !define VERSION "1.3.0"
 !endif
 !ifndef STAGE
   !error "Pass /DSTAGE=<folder>"
